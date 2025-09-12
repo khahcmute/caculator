@@ -70,7 +70,7 @@ namespace Buoi07_TinhToan3
                 MessageBox.Show("Không thể chia cho 0!", "Thông báo");
                 txtKq.Text = null; return; 
             }
-                txtKq.Text = kq.ToString("F8"); 
+            txtKq.Text = kq.ToString("0.#############################");
 
         }
 
