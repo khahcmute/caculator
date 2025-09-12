@@ -19,6 +19,16 @@ namespace Buoi07_TinhToan3
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            this.MinimumSize = new System.Drawing.Size(300, 320);
+            this.txtSo1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.txtSo2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.txtKq.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            this.btnTinh.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            this.btnThoat.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+
+
             txtSo1.Text = txtSo2.Text = "0";
             radCong.Checked = true;             //đầu tiên chọn phép cộng
         }
@@ -56,7 +66,12 @@ namespace Buoi07_TinhToan3
             else if (radTru.Checked) kq = so1 - so2;
             else if (radNhan.Checked) kq = so1 * so2;
             else if (radChia.Checked && so2 != 0) kq = so1 / so2;
-            txtKq.Text = kq.ToString();
+            else {
+                MessageBox.Show("Không thể chia cho 0!", "Thông báo");
+                txtKq.Text = null; return; 
+            }
+                txtKq.Text = kq.ToString("F8"); 
+
         }
 
         private void txtSo1_KeyPress(object sender, KeyPressEventArgs e)
