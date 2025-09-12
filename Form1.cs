@@ -34,17 +34,55 @@ namespace Buoi07_TinhToan3
 
         private void btnTinh_Click(object sender, EventArgs e)
         {
-            //lấy giá trị của 2 ô số
+            if (string.IsNullOrWhiteSpace(txtSo1.Text))
+            {
+                MessageBox.Show("Vui lòng nhập số vào ô Số 1!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSo1.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtSo2.Text))
+            {
+                MessageBox.Show("Vui lòng nhập số vào ô Số 2!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSo2.Focus();
+                return;
+            }
             double so1, so2, kq = 0;
             so1 = double.Parse(txtSo1.Text);
             so2 = double.Parse(txtSo2.Text);
-            //Thực hiện phép tính dựa vào phép toán được chọn
             if (radCong.Checked) kq = so1 + so2;
             else if (radTru.Checked) kq = so1 - so2;
             else if (radNhan.Checked) kq = so1 * so2;
             else if (radChia.Checked && so2 != 0) kq = so1 / so2;
-            //Hiển thị kết quả lên trên ô kết quả
             txtKq.Text = kq.ToString();
         }
+
+        private void txtSo1_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            TextBox tb = sender as TextBox;
+
+            if (char.IsControl(e.KeyChar))
+            {
+                return;
+            }
+
+            if (char.IsDigit(e.KeyChar))
+            {
+                return;
+            }
+
+            if (e.KeyChar == '.' && !tb.Text.Contains('.'))
+            {
+                return;
+            }
+
+            e.Handled = true;
+            MessageBox.Show("Chỉ được nhập số hoặc số thập phân (dùng dấu .)", "Thông báo",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+
     }
 }
